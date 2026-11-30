@@ -7,6 +7,12 @@ tags:
   - platform-engineering
   - advent-of-word-2026
 ---
+<style>
+.content img {
+	max-width: 100%;
+	width: 100%;
+}
+</style>
 I have been experimenting with deploying remote coding agents at work - I have a primary use case that I'm using as a proof-of-concept. The idea is simple: every new agent session gets a bunch of files pre-populated in the session and the user can iterate with the coding agent working with the files to build a final thing. The use case is quite restricted and hence perfect to start with.
 
 While reading about how various solutions approach solving the problem of sandboxing and durability in cloud agents, I realised there are two approaches, each solving a unique problem, but these are often described in an overlapping manner.
