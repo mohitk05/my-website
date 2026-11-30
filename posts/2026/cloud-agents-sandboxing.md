@@ -1,5 +1,5 @@
 ---
-title: Deploying sandboxed agents in Kubernetes
+title: AOW-01 Deploying sandboxed agents in Kubernetes
 date: 2026-12-01
 tags:
   - agentic-engineering
@@ -13,6 +13,9 @@ tags:
 	width: 100%;
 }
 </style>
+
+> This is the first piece of the series **_Advent of Writing 2026_** where I write through the 24 days of December. All posts are tagged with [advent-of-word-2026](/tags/advent-of-word-2026/).
+
 I have been experimenting with deploying remote coding agents at work - I have a primary use case that I'm using as a proof-of-concept. The idea is simple: every new agent session gets a bunch of files pre-populated in the session and the user can iterate with the coding agent working with the files to build a final thing. The use case is quite restricted and hence perfect to start with.
 
 While reading about how various solutions approach solving the problem of sandboxing and durability in cloud agents, I realised there are two approaches, each solving a unique problem, but these are often described in an overlapping manner.
