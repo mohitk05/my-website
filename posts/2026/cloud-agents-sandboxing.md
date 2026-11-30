@@ -1,6 +1,6 @@
 ---
-title: Deploying sandboxed, remote agents in Kubernetes
-date: 2026-11-30
+title: Deploying sandboxed agents in Kubernetes
+date: 2026-12-01
 tags:
   - agentic-engineering
   - kubernetes
