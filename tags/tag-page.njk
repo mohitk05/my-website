@@ -62,6 +62,34 @@ a.aow-day .aow-num { color: var(--links); }
 a.aow-day .aow-title { color: var(--text-bright); }
 .aow-day.aow-break { border-style: dashed; background: var(--background-alt); opacity: .7; }
 .aow-day.aow-break .aow-title { color: var(--text-muted); font-style: italic; }
+.aow-card {
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--links);
+  border-radius: 10px;
+  background: var(--background-body);
+  color: var(--text-main);
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  overflow: hidden;
+}
+.aow-card::backdrop { background: rgba(0,0,0,.4); }
+.aow-card-body { padding: 1rem 1.25rem 1.25rem; }
+.aow-card h3 { margin: 0 2rem .25rem 0; font-size: 1.2rem; line-height: 1.3; }
+.aow-card p { margin: .5rem 0 0; }
+.aow-meta { color: var(--text-muted); font-size: .9rem; }
+.aow-desc { font-size: .95rem; line-height: 1.45; }
+.aow-tags { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .9rem; }
+.aow-cover { display: block; width: 100%; max-height: 11rem; object-fit: cover; }
+.aow-close {
+  position: absolute; top: .5rem; right: .5rem; z-index: 1;
+  width: 2rem; height: 2rem; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%;
+  background: var(--background); color: var(--text-main);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.aow-close:hover { background: var(--button-base); }
 .aow-blank { visibility: hidden; }
 @media (max-width: 720px) {
   .aow-weekday, .aow-blank, .aow-empty-li { display: none; }
@@ -81,7 +109,23 @@ a.aow-day .aow-title { color: var(--text-bright); }
       {% if cell.blank %}
         <li class="aow-blank" aria-hidden="true"></li>
       {% elif cell.post %}
-        <li><a class="aow-day" href="{{ cell.post.url }}"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">{{ cell.post.data.title | replace(r/^AOW-\d+\s*/, "") }}</span></a></li>
+        <li>
+          <a class="aow-day" href="{{ cell.post.url }}" data-aow-dialog="aow-dlg-{{ cell.day }}" aria-haspopup="dialog"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">{{ cell.post.data.title | replace(r/^AOW-\d+\s*/, "") }}</span></a>
+          <dialog class="aow-card" id="aow-dlg-{{ cell.day }}" aria-labelledby="aow-dlg-{{ cell.day }}-title">
+            <button type="button" class="aow-close" aria-label="Close" data-aow-close>&times;</button>
+            {% set cover = cell.post.data.coverImage or cell.post.data.ogImage %}
+            {% if cover %}<img class="aow-cover" src="{{ cover }}" alt="" loading="lazy">{% endif %}
+            <div class="aow-card-body">
+              <h3 id="aow-dlg-{{ cell.day }}-title"><a href="{{ cell.post.url }}">{{ cell.post.data.title }}</a></h3>
+              <p class="aow-meta"><time datetime="{{ cell.post.date | dateISO }}">{{ cell.post.date | dateReadable }}</time></p>
+              {% if cell.post.data.description %}<p class="aow-desc">{{ cell.post.data.description }}</p>{% endif %}
+              {% set postTags = cell.post.data.tags | tagFilter %}
+              {% if postTags.length %}
+              <p class="aow-tags">{% for t in postTags %}<a href="/tags/{{ t }}/" class="tag">{{ t }}</a> {% endfor %}</p>
+              {% endif %}
+            </div>
+          </dialog>
+        </li>
       {% elif cell.isBreak %}
         <li><div class="aow-day aow-break"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">Break</span></div></li>
       {% else %}
@@ -90,6 +134,24 @@ a.aow-day .aow-title { color: var(--text-bright); }
     {% endfor %}
   </ol>
 </section>
+<script>
+(function () {
+  document.querySelectorAll("[data-aow-dialog]").forEach(function (link) {
+    var dlg = document.getElementById(link.dataset.aowDialog);
+    if (!dlg || typeof dlg.showModal !== "function") return; // falls back to plain link
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      dlg.showModal();
+    });
+  });
+  document.querySelectorAll("dialog.aow-card").forEach(function (dlg) {
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.closest("[data-aow-close]")) dlg.close();
+    });
+  });
+})();
+</script>
 {% else %}
 
 {%- for post in collections[tag] | reverse -%}
