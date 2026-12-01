@@ -90,7 +90,7 @@ a.aow-day .aow-title { color: var(--text-bright); }
     {% endfor %}
   </ol>
 </section>
-{% endif %}
+{% else %}
 
 {%- for post in collections[tag] | reverse -%}
     <article class="detailedBlog">
@@ -110,3 +110,4 @@ a.aow-day .aow-title { color: var(--text-bright); }
         {% endif %} #}
     </article>
 {%- endfor -%}
+{% endif %}
