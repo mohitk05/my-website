@@ -60,6 +60,8 @@ a.aow-day { text-decoration: none; background: var(--background); }
 a.aow-day:hover, a.aow-day:focus-visible { border-color: var(--links); }
 a.aow-day .aow-num { color: var(--links); }
 a.aow-day .aow-title { color: var(--text-bright); }
+.aow-day.aow-break { border-style: dashed; background: var(--background-alt); opacity: .7; }
+.aow-day.aow-break .aow-title { color: var(--text-muted); font-style: italic; }
 .aow-blank { visibility: hidden; }
 @media (max-width: 720px) {
   .aow-weekday, .aow-blank, .aow-empty-li { display: none; }
@@ -80,6 +82,8 @@ a.aow-day .aow-title { color: var(--text-bright); }
         <li class="aow-blank" aria-hidden="true"></li>
       {% elif cell.post %}
         <li><a class="aow-day" href="{{ cell.post.url }}"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">{{ cell.post.data.title | replace(r/^AOW-\d+\s*/, "") }}</span></a></li>
+      {% elif cell.isBreak %}
+        <li><div class="aow-day aow-break"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">Break</span></div></li>
       {% else %}
         <li class="aow-empty-li"><div class="aow-day aow-empty"><span class="aow-num">Dec {{ cell.day }}</span></div></li>
       {% endif %}

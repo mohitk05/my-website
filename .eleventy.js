@@ -118,7 +118,8 @@ module.exports = function (eleventyConfig) {
     const offset = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
     const cells = Array.from({ length: offset }, () => ({ blank: true }));
     for (let day = 1; day <= lastDay; day++) {
-      cells.push({ day, post: byDay[day] || null });
+      const isBreak = new Date(Date.UTC(year, month - 1, day)).getUTCDay() === 0;
+      cells.push({ day, post: byDay[day] || null, isBreak });
     }
     return cells;
   });
