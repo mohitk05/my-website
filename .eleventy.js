@@ -108,6 +108,21 @@ module.exports = function (eleventyConfig) {
     return arr.filter((a) => !/posts|work|life/.test(a));
   });
 
+  // Builds a month grid (Monday first) for a calendar view, with the post (if any) for each day.
+  eleventyConfig.addFilter("calendarDays", (posts, year, month, lastDay) => {
+    const byDay = {};
+    (posts || []).forEach((post) => {
+      const d = new Date(post.date);
+      if (d.getUTCFullYear() === year && d.getUTCMonth() + 1 === month) byDay[d.getUTCDate()] = post;
+    });
+    const offset = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
+    const cells = Array.from({ length: offset }, () => ({ blank: true }));
+    for (let day = 1; day <= lastDay; day++) {
+      cells.push({ day, post: byDay[day] || null });
+    }
+    return cells;
+  });
+
   eleventyConfig.addFilter("groupTags", (collections, tags) => {
     return Object.entries(collections).reduce((acc, curr) => {
       if (tags.includes(curr[0])) {

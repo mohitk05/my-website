@@ -18,6 +18,76 @@ permalink: /tags/{{ tag }}/
 </span>
 <h1 style="text-align: left">Posts tagged with {{tag}}</h1>
 
+{% if tag == "advent-of-word-2026" %}
+{% set cells = collections[tag] | calendarDays(2026, 12, 24) %}
+<style>
+.aow-calendar { margin: 1.5rem 0 2.5rem; }
+.aow-calendar h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.aow-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.aow-grid > li { margin: 0; padding: 0; }
+.aow-weekday {
+  text-align: center;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+}
+.aow-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 7rem;
+  box-sizing: border-box;
+  padding: .4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background-alt);
+  color: var(--text-main);
+  overflow: hidden;
+}
+.aow-day .aow-num { font-weight: 700; font-size: .9rem; color: var(--text-muted); }
+.aow-day .aow-title { margin-top: .25rem; font-size: .75rem; line-height: 1.3; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.aow-day.aow-empty { opacity: .55; border-style: dashed; background: transparent; }
+a.aow-day { text-decoration: none; background: var(--background); }
+a.aow-day:hover, a.aow-day:focus-visible { border-color: var(--links); }
+a.aow-day .aow-num { color: var(--links); }
+a.aow-day .aow-title { color: var(--text-bright); }
+.aow-blank { visibility: hidden; }
+@media (max-width: 720px) {
+  .aow-weekday, .aow-blank, .aow-empty-li { display: none; }
+  .aow-grid { grid-template-columns: 1fr; gap: 8px; }
+  .aow-day { flex-direction: row; align-items: baseline; gap: .75rem; min-height: 0; padding: .6rem .75rem; }
+  .aow-day .aow-num { flex: 0 0 4.5rem; }
+  .aow-day .aow-title { margin: 0; font-size: .95rem; }
+  .aow-day { padding: .6rem .75rem; }
+  .aow-day.aow-empty { display: none; }
+}
+</style>
+<section class="aow-calendar" aria-label="Advent of Word 2026 calendar">
+  <h2>December 2026</h2>
+  <ol class="aow-grid">
+    {% for d in ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] %}<li class="aow-weekday" aria-hidden="true">{{ d }}</li>{% endfor %}
+    {% for cell in cells %}
+      {% if cell.blank %}
+        <li class="aow-blank" aria-hidden="true"></li>
+      {% elif cell.post %}
+        <li><a class="aow-day" href="{{ cell.post.url }}"><span class="aow-num">Dec {{ cell.day }}</span><span class="aow-title">{{ cell.post.data.title | replace(r/^AOW-\d+\s*/, "") }}</span></a></li>
+      {% else %}
+        <li class="aow-empty-li"><div class="aow-day aow-empty"><span class="aow-num">Dec {{ cell.day }}</span></div></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
 {%- for post in collections[tag] | reverse -%}
     <article class="detailedBlog">
         <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
