@@ -61,6 +61,24 @@ title: Mohit Karekar
       color: #999;
     }
   }
+.homeNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 10px;
+}
+.homeNav .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.homeNav .tab:not(:last-child)::after {
+  content: "•";
+  margin-left: 0.5rem;
+  color: var(--text-main);
+  display: inline-block;
+  text-decoration: none;
+}
+.homeSocial { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.homeSocial a { display: flex; }
+.homeSocial .socialIcon { width: 25px; height: 25px; object-fit: contain; flex-shrink: 0; }
 </style>
 <div>
   <section>
@@ -88,51 +106,36 @@ title: Mohit Karekar
       <div style="width:150px;"><img src="/img/mk_profile_2026_crop.webp" width="150" height="150" /></div>
     </div>
     <div
-      style="
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 10px;
-      "
+      class="homeNav"
     >
-      <div class="tabs">
+      <nav class="tabs">
         <a class="tab" href="/posts">Blog</a>
-        •
         <a class="tab" href="/notes">Notes</a>
-        •
         <a class="tab" href="/work">Work</a>
-        •
         <a class="tab" href="/life">Life</a>
-        •
         <a class="tab" href="/now">Now</a>
-        •
-        <a
-          class="tab"
-          target="_blank"
-          href="/resume"
-          >Resume</a
-        >
-      </div>
-      <div style="display: flex">
+        <a class="tab" target="_blank" href="/resume">Resume</a>
+      </nav>
+      <div class="homeSocial">
         <a target="_blank" href="https://github.com/mohitk05" rel="me"
           ><img
             class="socialIcon"
             alt="github"
-            style="width: 25px; height: auto"
+            
             src="/img/github.png"
         /></a>
         <a target="_blank" href="https://twitter.com/mohitkarekar"
           ><img
             class="socialIcon"
             alt="twitter"
-            style="width: 25px; height: auto; margin-left: 10px"
+            
             src="/img/twitter.png"
         /></a>
         <a target="_blank" href="https://www.linkedin.com/in/mohit-karekar/"
           ><img
             class="socialIcon"
             alt="linkedin"
-            style="width: 25px; height: auto; margin-left: 10px"
+            
             src="/img/linkedin.png"
         /></a>
       </div>
