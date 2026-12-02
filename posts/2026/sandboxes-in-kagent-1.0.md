@@ -1,5 +1,5 @@
 ---
-title: Sandboxes in kagent 1.0
+title: AOW-02 Sandboxes in kagent 1.0
 date: 2026-12-02
 tags:
   - agentic-engineering
