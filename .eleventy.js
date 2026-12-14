@@ -41,6 +41,19 @@ module.exports = function (eleventyConfig) {
   };
   eleventyConfig.setLibrary("md", markdownLibrary);
 
+  // Feed helpers (the @11ty/eleventy-plugin-rss v3 plugin needs Eleventy 3, so these are inlined).
+  eleventyConfig.addFilter("dateToRfc3339", (date) => new Date(date).toISOString());
+  eleventyConfig.addFilter("getNewestCollectionItemDate", (items) => {
+    return new Date(Math.max(...items.map((i) => i.date.getTime())));
+  });
+  eleventyConfig.addFilter("htmlToAbsoluteUrls", (html, base) => {
+    if (!html) return "";
+    return html.replace(/(\s(?:href|src))="([^"]*)"/g, (m, attr, url) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)) return m;
+      return `${attr}="${new URL(url, base).href}"`;
+    });
+  });
+
   eleventyConfig.addFilter("datePretty", (date) => {
     return moment(date).format("DD MMMM YYYY");
   });

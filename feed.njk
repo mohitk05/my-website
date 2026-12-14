@@ -1,0 +1,31 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Mohit Karekar</title>
+  <subtitle>principal engineer @zalando, deep into web, platform engineering, systems and compilers</subtitle>
+  <link href="https://mohitkarekar.com/feed.xml" rel="self"/>
+  <link href="https://mohitkarekar.com/"/>
+  <updated>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>https://mohitkarekar.com/</id>
+  <author>
+    <name>Mohit Karekar</name>
+  </author>
+  {%- for post in collections.posts | reverse | slice_n(30) %}
+  {%- if post.data.title %}
+  {%- set absolutePostUrl = 'https://mohitkarekar.com' + post.url %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="{{ absolutePostUrl }}"/>
+    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    <id>{{ absolutePostUrl }}</id>
+    {%- if post.data.description %}
+    <summary>{{ post.data.description | escape }}</summary>
+    {%- endif %}
+    <content type="html">{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | escape }}</content>
+  </entry>
+  {%- endif %}
+  {%- endfor %}
+</feed>

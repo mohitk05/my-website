@@ -143,6 +143,7 @@
     slice10 -%}
     <link rel="prefetch" href="{{ post.url }}" as="document" />
     {%- endfor -%} {%- endif -%}
+    <link rel="alternate" type="application/atom+xml" title="Mohit Karekar" href="/feed.xml" />
     <link rel="icon" href="/img/icon.jpg" />
     <title>{{ title }}</title>
     <style>
@@ -290,6 +291,8 @@
         <span>© Mohit Karekar</span>
         <span class="sep">•</span>
         <a href="mailto:karekar.mohit@gmail.com">karekar.mohit@gmail.com</a>
+        <span class="sep">•</span>
+        <a href="/feed.xml">RSS</a>
         <span class="sep">•</span>
         <div class="socialLinks">
           <a target="_blank" href="https://github.com/mohitk05" rel="me"
